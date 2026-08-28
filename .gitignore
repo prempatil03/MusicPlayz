@@ -33,6 +33,9 @@ yarn-error.*
 # local env files
 .env*.local
 
+# Firebase local config (contains real credentials — never commit)
+src/services/firebase.config.ts
+
 # typescript
 *.tsbuildinfo
 
