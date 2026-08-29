@@ -54,7 +54,7 @@ export interface PlayerState {
   currentVideo: Video | null;
   isPlaying: boolean;
   position: number;
-  duration: number;
+  duration: number | undefined;
   volume: number;
   queue: Video[];
   currentIndex: number;

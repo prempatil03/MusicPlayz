@@ -1,16 +1,17 @@
-import React, { useEffect } from 'react';
-import { View, Text, FlatList, TouchableOpacity, StyleSheet, ActivityIndicator, Alert } from 'react-native';
+import { useEffect } from 'react';
+import { View, Text, FlatList, TouchableOpacity, StyleSheet, ActivityIndicator, Alert, Image } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
 import { useAuth } from '../context/AuthContext';
 import { usePlaylists } from '../context/PlaylistContext';
 import { Ionicons } from '@expo/vector-icons';
-import { Image } from 'react-native';
 import { Playlist } from '../types';
+import { RootStackParamList } from '../navigation/types';
 
 export default function LibraryScreen() {
   const { user } = useAuth();
   const { playlists, fetchUserPlaylists, loading } = usePlaylists();
-  const navigation = useNavigation();
+  const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
 
   useEffect(() => {
     if (user) {
@@ -20,7 +21,7 @@ export default function LibraryScreen() {
   }, [user, fetchUserPlaylists]);
 
   const handlePlaylistPress = (playlist: Playlist) => {
-    navigation.navigate('PlaylistDetail', { playlistId: playlist.id });
+    navigation.navigate('PlaylistDetail', { playlistId: playlist.id } as { playlistId: string });
   };
 
   const handleLongPress = (playlist: Playlist) => {
@@ -28,7 +29,7 @@ export default function LibraryScreen() {
       playlist.title,
       '',
       [
-        { text: 'Edit', onPress: () => navigation.navigate('EditPlaylist', { playlistId: playlist.id }) },
+        { text: 'Edit', onPress: () => navigation.navigate('EditPlaylist', { playlistId: playlist.id } as { playlistId: string }) },
         { text: 'Delete', style: 'destructive', onPress: () => Alert.alert('Delete', 'Delete playlist?', [{ text: 'Cancel' }, { text: 'Delete', style: 'destructive' }]) },
         { text: 'Cancel', style: 'cancel' },
       ]
@@ -76,7 +77,7 @@ export default function LibraryScreen() {
           </TouchableOpacity>
         )}
         ItemSeparatorComponent={() => <View style={styles.separator} />}
-        ListContentContainerStyle={styles.listContent}
+        contentContainerStyle={styles.listContent}
       />
 
       {playlists.length === 0 && !loading && (

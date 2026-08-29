@@ -1,13 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { View, StyleSheet, ActivityIndicator, Platform, BackHandler } from 'react-native';
 import { WebView } from 'react-native-webview';
-import { useNavigation, useRoute } from '@react-navigation/native';
+import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../navigation/types';
 
 type YouTubePlayerScreenNavigationProp = StackNavigationProp<RootStackParamList, 'YouTubePlayer'>;
-type YouTubePlayerScreenRouteProp = { params: { playlistId: string; playlistTitle: string } };
+type YouTubePlayerScreenRouteProp = RouteProp<RootStackParamList, 'YouTubePlayer'>;
+
+// Type assertion helper
+type YouTubePlayerParams = { playlistId: string; playlistTitle: string };
 
 export default function YouTubePlayerScreen() {
   const navigation = useNavigation<YouTubePlayerScreenNavigationProp>();

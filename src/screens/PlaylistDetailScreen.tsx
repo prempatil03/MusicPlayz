@@ -15,8 +15,8 @@ type PlaylistDetailScreenRouteProp = RouteProp<RootStackParamList, 'PlaylistDeta
 
 export default function PlaylistDetailScreen() {
   const { user } = useAuth();
-  const { fetchPlaylistWithVideos, updatePlaylist, deletePlaylist, removeVideoFromPlaylist } = usePlaylists();
-  const { play, pause, resume, stop, seek, setVolume, playNext, playPrevious, currentVideo, isPlaying, position, duration, queue, currentIndex } = usePlayer();
+  const { fetchPlaylistWithVideos, deletePlaylist, removeVideoFromPlaylist } = usePlaylists();
+  const { play, currentVideo, isPlaying } = usePlayer();
   const navigation = useNavigation<PlaylistDetailScreenNavigationProp>();
   const route = useRoute<PlaylistDetailScreenRouteProp>();
 
@@ -219,7 +219,7 @@ export default function PlaylistDetailScreen() {
           <Text style={styles.playAllText}>Play All</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.youtubePlayerButton} onPress={() => navigation.navigate('YouTubePlayer', { playlistId, playlistTitle: playlist.title })}>
+        <TouchableOpacity style={styles.youtubePlayerButton} onPress={() => navigation.navigate('YouTubePlayer', { playlistId: playlist.youtubePlaylistId, playlistTitle: playlist.title })}>
           <Ionicons name="logo-youtube" size={24} color="#fff" />
           <Text style={styles.actionText}>YouTube Player</Text>
         </TouchableOpacity>

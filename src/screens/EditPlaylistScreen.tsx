@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert, ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, Image } from 'react-native';
-import { useNavigation, useRoute } from '@react-navigation/native';
+import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { useAuth } from '../context/AuthContext';
 import { usePlaylists } from '../context/PlaylistContext';
 import { Ionicons } from '@expo/vector-icons';
@@ -9,7 +9,7 @@ import { RootStackParamList } from '../navigation/types';
 import { extractPlaylistId, getPlaylistThumbnail, buildPlaylistUrl } from '../utils/youtube';
 
 type EditPlaylistScreenNavigationProp = StackNavigationProp<RootStackParamList, 'EditPlaylist'>;
-type EditPlaylistScreenRouteProp = { params: { playlistId: string } };
+type EditPlaylistScreenRouteProp = RouteProp<RootStackParamList, 'EditPlaylist'>;
 
 export default function EditPlaylistScreen() {
   const { user } = useAuth();

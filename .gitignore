@@ -36,6 +36,12 @@ yarn-error.*
 # Firebase local config (contains real credentials — never commit)
 src/services/firebase.config.ts
 
+# Claude Code local config (personal — don't share)
+CLAUDE.md
+AGENTS.md
+.claude/settings.json
+.claude/memory/
+
 # typescript
 *.tsbuildinfo
 

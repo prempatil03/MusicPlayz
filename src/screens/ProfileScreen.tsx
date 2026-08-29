@@ -1,16 +1,17 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Alert, ActivityIndicator, Image } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
 import { useAuth } from '../context/AuthContext';
 import { usePlaylists } from '../context/PlaylistContext';
 import { Ionicons } from '@expo/vector-icons';
 import { Playlist } from '../types';
+import { RootStackParamList } from '../navigation/types';
 
 export default function ProfileScreen() {
   const { user, signOut, loading: authLoading } = useAuth();
   const { playlists, fetchUserPlaylists, loading: playlistsLoading } = usePlaylists();
-  const navigation = useNavigation();
-  const [showSettings, setShowSettings] = useState(false);
+  const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
 
   useEffect(() => {
     if (user) {

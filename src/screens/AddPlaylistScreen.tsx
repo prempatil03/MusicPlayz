@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert, ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
-import { useNavigation, useRoute } from '@react-navigation/native';
+import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { useAuth } from '../context/AuthContext';
 import { usePlaylists } from '../context/PlaylistContext';
 import { Ionicons } from '@expo/vector-icons';
@@ -9,7 +9,7 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../navigation/types';
 
 type AddPlaylistScreenNavigationProp = StackNavigationProp<RootStackParamList, 'AddPlaylist'>;
-type AddPlaylistScreenRouteProp = { params: undefined };
+type AddPlaylistScreenRouteProp = RouteProp<RootStackParamList, 'AddPlaylist'>;
 
 export default function AddPlaylistScreen() {
   const { user } = useAuth();

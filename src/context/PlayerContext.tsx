@@ -31,7 +31,7 @@ export const PlayerProvider: React.FC<{ children: ReactNode }> = ({ children }) 
   });
 
   const soundRef = useRef<Audio.Sound | null>(null);
-  const positionIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const positionIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const cleanupSound = useCallback(async () => {
     if (soundRef.current) {

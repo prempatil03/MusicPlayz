@@ -1,14 +1,15 @@
-import React, { useEffect, useState } from 'react';
-import { View, Text, FlatList, TouchableOpacity, StyleSheet, ActivityIndicator, RefreshControl } from 'react-native';
+import { useEffect, useState } from 'react';
+import { View, Text, FlatList, TouchableOpacity, StyleSheet, ActivityIndicator, RefreshControl, Image } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
 import { usePlaylists } from '../context/PlaylistContext';
 import { Ionicons } from '@expo/vector-icons';
-import { Image } from 'react-native';
 import { Playlist } from '../types';
+import { RootStackParamList } from '../navigation/types';
 
 export default function PublicPlaylistsScreen() {
   const { playlists, fetchPublicPlaylists, loading } = usePlaylists();
-  const navigation = useNavigation();
+  const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
   const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
@@ -23,7 +24,7 @@ export default function PublicPlaylistsScreen() {
   };
 
   const handlePlaylistPress = (playlist: Playlist) => {
-    navigation.navigate('PlaylistDetail', { playlistId: playlist.id });
+    navigation.navigate('PlaylistDetail', { playlistId: playlist.id } as { playlistId: string });
   };
 
   if (loading && playlists.length === 0) {
@@ -70,7 +71,7 @@ export default function PublicPlaylistsScreen() {
           </TouchableOpacity>
         )}
         ItemSeparatorComponent={() => <View style={styles.separator} />}
-        ListContentContainerStyle={styles.listContent}
+        contentContainerStyle={styles.listContent}
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={['#1DB954']} />
         }

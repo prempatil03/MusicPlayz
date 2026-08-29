@@ -1,8 +1,10 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert, ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
 import { useAuth } from '../../context/AuthContext';
 import { Ionicons } from '@expo/vector-icons';
+import { AuthStackParamList } from '../../navigation/types';
 
 export default function RegisterScreen() {
   const [displayName, setDisplayName] = useState('');
@@ -11,7 +13,7 @@ export default function RegisterScreen() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const { signUp } = useAuth();
-  const navigation = useNavigation();
+  const navigation = useNavigation<StackNavigationProp<AuthStackParamList>>();
 
   const handleRegister = async () => {
     if (!displayName || !email || !password || !confirmPassword) {
@@ -64,7 +66,7 @@ export default function RegisterScreen() {
               value={displayName}
               onChangeText={setDisplayName}
               autoCapitalize="words"
-              autoCompleteType="name"
+              autoComplete="name"
               textContentType="name"
             />
           </View>
@@ -78,7 +80,7 @@ export default function RegisterScreen() {
               onChangeText={setEmail}
               autoCapitalize="none"
               keyboardType="email-address"
-              autoCompleteType="email"
+              autoComplete="email"
               textContentType="emailAddress"
             />
           </View>
@@ -91,7 +93,7 @@ export default function RegisterScreen() {
               value={password}
               onChangeText={setPassword}
               secureTextEntry
-              autoCompleteType="new-password"
+              autoComplete="new-password"
               textContentType="newPassword"
             />
           </View>
@@ -104,7 +106,7 @@ export default function RegisterScreen() {
               value={confirmPassword}
               onChangeText={setConfirmPassword}
               secureTextEntry
-              autoCompleteType="new-password"
+              autoComplete="new-password"
               textContentType="newPassword"
             />
           </View>
@@ -120,7 +122,7 @@ export default function RegisterScreen() {
 
         <View style={styles.bottomLink}>
           <Text style={styles.bottomLinkText}>Already have an account? </Text>
-          <TouchableOpacity onPress={() => navigation.navigate('Auth')}>
+          <TouchableOpacity onPress={() => navigation.navigate('Login')}>
             <Text style={styles.linkText}>Sign In</Text>
           </TouchableOpacity>
         </View>
